@@ -1,0 +1,46 @@
+/*
+ * Settings page additions (app 1.39.0, NEXT-UX chunk G): the Usual ranges card. Loaded only by settings.html, after admin.css.
+ * The Delivery receipts card reuses the Forms rows (admin.css .fx-box, .fx-row, .fx-switch) and needs nothing here.
+ * Rows: one group per area (.fx-box look), a grid with fixed tracks so the range and the past figures each run down one
+ * straight edge (design.md 3.1): name (1fr) · range (240 px) · past (180 px, flush right).
+ */
+.rg-head-t { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.rg-tools { display: flex; align-items: center; gap: var(--s2); }
+.rg-groups { display: grid; gap: var(--s3); }
+.rg-group { display: grid; gap: var(--s2); }
+.rg-label { display: grid; grid-template-columns: minmax(0, 1fr) 240px 180px; column-gap: var(--s3); align-items: end; padding: 0 var(--s4);
+  font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.rg-label .rg-past-h { grid-column: 3; text-align: right; }
+.rg-row { display: grid; grid-template-columns: minmax(0, 1fr) 240px 180px; column-gap: var(--s3); row-gap: var(--s1); align-items: center; min-height: 44px; padding: var(--s2) var(--s4); border-top: 1px solid var(--divider); }
+.rg-box > .rg-row:first-child { border-top: 0; }
+.rg-name { display: grid; gap: 2px; min-width: 0; }
+.rg-title { display: flex; align-items: center; flex-wrap: wrap; gap: 2px var(--s2); font-size: var(--fs-md); line-height: 20px; font-weight: 500; color: var(--text); }
+.rg-line { font-size: var(--fs-sm); line-height: 18px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rg-range { display: flex; align-items: center; gap: var(--s2); min-width: 0; font-size: var(--fs-md); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rg-range .rg-none { font-weight: 400; color: var(--text-3); }
+.rg-in { display: none; align-items: center; gap: var(--s2); font-size: var(--fs-md); color: var(--text-2); white-space: nowrap; }
+.rg-in input { width: 4.5rem; flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+.rg-past { min-width: 0; font-size: var(--fs-sm); color: var(--text-2); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rg-past.none, .rg-past .none { color: var(--text-3); }
+.rg-msg { grid-column: 2 / -1; margin: 0; }
+.rg-link { font-weight: 400; }
+/* editing: the boxes replace the words; the default shows on the second line of every row (so the rows stay one height) */
+#sec-ranges .rg-line { display: none; }
+#sec-ranges.is-editing .rg-line { display: block; }
+#sec-ranges.is-editing .rg-in { display: flex; }
+#sec-ranges:not(.is-editing) .rg-past, #sec-ranges:not(.is-editing) .rg-past-h { display: none; } /* past batches while editing only (read then); its column keeps its place */
+#sec-ranges.is-editing .rg-text, #sec-ranges.is-editing .rg-badge { display: none; }
+/* Work areas (D4): the switches live on Forms; a link there */
+.sec-link { display: inline-flex; align-items: center; gap: 2px; justify-self: start; font-size: var(--fs-md); }
+@media (pointer: coarse) { .sec-link { min-height: 44px; } }
+@media (max-width: 767px) {
+  .rg-label { grid-template-columns: minmax(0, 1fr); padding: 0 var(--s3); }
+  .rg-label .rg-past-h { display: none; }
+  .rg-row { grid-template-columns: minmax(0, 1fr); padding: var(--s2) var(--s3); row-gap: 2px; }
+  .rg-past { text-align: left; }
+  .rg-past:empty { display: none; }
+  .rg-msg { grid-column: 1; }
+  .rg-in input { width: 5rem; }
+  .rg-line { white-space: normal; }
+}
+@media (max-width: 767px) { .rg-msg { order: 1; } .rg-past { order: 2; } } /* a phone: the message straight under the boxes, then the past figures */
