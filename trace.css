@@ -1,0 +1,181 @@
+/*
+ * The Trace card (docs/trace.js; NEXT-UX item 1). Tokens and components from ui.css only. New classes (named in the build report):
+ * .trace-card, .trace (the diagram grid), .trace-node (+ .is-picked, .is-other, .is-missing, .is-more), .trace-lines, .trace-col,
+ * .trace-bar, .trace-toggle, .trace-label, .trace-rows / .trace-rowlist, and the print-only lines.
+ * The diagram's rows are a fixed 72 px with 8 px between them and 32 px between columns: trace.js draws the lines from those numbers.
+ */
+.trace-card { container: trace / inline-size; }
+.trace-card .card-head { margin-bottom: var(--s2); }
+.trace-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-bottom: var(--s4); }
+.trace-toggle { display: inline-flex; gap: var(--s1); }
+.trace-toggle .btn[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+.trace-count { color: var(--text-2); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.trace-count:empty { display: none; }
+
+/* Level 3: a section label inside the card (design.md 3.5) */
+.trace-col, .trace-label { margin: 0; font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+.trace-label { margin: var(--s4) 0 var(--s2); }
+.trace-label:first-child { margin-top: 0; }
+.trace-none { color: var(--text-3); font-size: var(--fs-sm); }
+
+/* The diagram: node columns with a 32 px lane between them for the lines; every row the same height */
+.trace { display: grid; row-gap: 8px; column-gap: 0; align-items: start; position: relative; }
+.trace-col { align-self: end; padding-bottom: 0; }
+.trace-lines { display: block; overflow: visible; }
+.trace-lines path { fill: none; stroke: var(--border-ctl); stroke-width: 1; }
+.trace-node {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 0; height: 72px; min-width: 0;
+  padding: var(--s2); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface);
+  color: var(--text); text-decoration: none; overflow: hidden; position: relative; z-index: 1;
+}
+a.trace-node:hover { border-color: var(--border-strong); background: var(--surface-2); }
+a.trace-node:focus-visible, button.trace-node:focus-visible { box-shadow: var(--ring); outline: none; }
+.tn-top { display: flex; align-items: center; gap: var(--s1); min-width: 0; line-height: 20px; }
+.tn-id { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+.tn-share { margin-left: auto; padding-left: var(--s1); flex: none; font-size: var(--fs-xs); color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tn-line { font-size: var(--fs-xs); line-height: 16px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tn-tagline { display: flex; align-items: center; gap: var(--s1); }
+.tn-tagline > span:last-child:not(.badge) { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tn-tagline .badge { flex: none; height: 16px; font-size: 11px; }
+.trace-node.is-picked { border: 2px solid var(--text); padding: calc(var(--s2) - 1px); }
+.trace-node.is-picked .tn-id { font-weight: 600; }
+.trace-node.is-other { border-style: dashed; color: var(--text-3); background: transparent; }
+.trace-node.is-other .tn-id { font-weight: 400; }
+.trace-node.is-missing { color: var(--text-3); }
+.trace-node.is-missing .tn-id { font-weight: 400; }
+button.trace-node { all: unset; box-sizing: border-box; display: flex; align-items: center; height: 72px; min-width: 0; padding: var(--s2) var(--s3);
+  border: 1px solid var(--border); border-radius: var(--r-lg); color: var(--text-2); cursor: pointer; position: relative; z-index: 1; }
+button.trace-node { padding: var(--s2); }
+button.trace-node.is-other { border-style: dashed; color: var(--text-3); }
+button.trace-node:hover { border-color: var(--border-strong); color: var(--text); }
+.tn-more { font-size: var(--fs-sm); line-height: 18px; }
+
+.trace-foot { display: flex; align-items: center; gap: var(--s1); margin-top: var(--s3); color: var(--text-3); font-size: var(--fs-xs); }
+.trace-footnote, .trace-printhead, .trace-printtitle { display: none; }
+
+/* The list (recall view) */
+.trace-table td.id .rowlink { font-weight: 600; }
+.trace-table td, .trace-table th { white-space: nowrap; }
+.trace-table td.trace-where { white-space: normal; }
+.trace-table td.trace-where .badge { margin-left: var(--s1); }
+
+/* Under 720 px: rows only (no diagram, no toggle) */
+.trace-rows { display: none; }
+.trace-rowlist { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--surface); overflow: hidden; }
+.tr-row { border-bottom: 1px solid var(--divider); }
+.tr-row:last-child { border-bottom: 0; }
+.tr-main { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s3); row-gap: 2px; align-items: center; min-height: 44px; box-sizing: border-box;
+  padding: var(--s2) var(--s4); color: var(--text); text-decoration: none; }
+a.tr-main:focus-visible { box-shadow: inset 0 0 0 2px var(--focus); outline: none; }
+.tr-row[data-depth="1"] .tr-main, .tr-row[data-depth="1"] .tr-others { padding-left: calc(var(--s4) + var(--s3)); }
+.tr-row[data-depth="2"] .tr-main, .tr-row[data-depth="2"] .tr-others { padding-left: calc(var(--s4) + 2 * var(--s3)); }
+.tr-row[data-depth="3"] .tr-main, .tr-row[data-depth="3"] .tr-others { padding-left: calc(var(--s4) + 3 * var(--s3)); }
+.tr-top { grid-column: 1; display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.tr-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tr-share { margin-left: auto; font-size: var(--fs-sm); color: var(--text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tr-line { grid-column: 1; font-size: var(--fs-sm); color: var(--text-3); }
+.tr-line .badge { margin-right: var(--s1); vertical-align: 1px; }
+.tr-others summary { list-style: none; }
+.tr-others summary::-webkit-details-marker { display: none; }
+.tr-go { grid-column: 2; grid-row: 1 / span 2; color: var(--text-3); font-size: 18px; }
+.tr-others { padding: 0 var(--s4) var(--s2); font-size: var(--fs-sm); color: var(--text-3); }
+.tr-others summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.tr-others summary:focus-visible { box-shadow: var(--ring); border-radius: var(--r-sm); outline: none; }
+.tr-others ul { list-style: none; margin: 0; padding: 0 0 var(--s1); display: grid; gap: var(--s1); }
+.tr-others a { color: var(--text-2); min-height: 32px; display: inline-flex; align-items: center; }
+
+@media (max-width: 719px) {
+  .trace-card .trace-diagram, .trace-card .trace-list, .trace-card .trace-toggle { display: none; }
+  .trace-card .trace-rows { display: block; }
+}
+@container trace (max-width: 719px) {
+  .trace-diagram, .trace-list, .trace-toggle { display: none; }
+  .trace-rows { display: block; }
+}
+@container trace (min-width: 720px) {
+  .trace-card[data-layout="list"] .trace-diagram { display: none; }
+}
+@media (min-width: 720px) {
+  .trace-card[data-layout="list"] .trace-diagram { display: none; }
+}
+
+/* Print: the card alone (trace.js marks it and the page while it prints), A4 landscape */
+@page trace { size: A4 landscape; margin: 12mm; }
+@media print {
+  html.trace-printing body :not(:has(.trace-card.is-printing)):not(.trace-card.is-printing):not(.trace-card.is-printing *) { display: none !important; }
+  html.trace-printing body, html.trace-printing main, html.trace-printing .page { margin: 0 !important; padding: 0 !important; max-width: none !important; background: #fff; }
+  .trace-card.is-printing { page: trace; border: 0; padding: 0; background: #fff; color: #000; container-type: normal; }
+  .trace-card.is-printing .card-head, .trace-card.is-printing .trace-toggle, .trace-card.is-printing .trace-foot, .trace-card.is-printing .trace-rows { display: none !important; }
+  .trace-card.is-printing .trace-printhead { display: block; margin: 0 0 4pt; font-size: 9pt; color: #4a4a4a; }
+  .trace-card.is-printing .trace-printtitle { display: block; margin: 0 0 4pt; font-size: 16pt; font-weight: 600; }
+  .trace-card.is-printing .trace-count { color: #000; font-size: 10pt; }
+  .trace-card.is-printing .trace-footnote { display: block; margin-top: 8pt; font-size: 8pt; color: #4a4a4a; }
+  .trace-card.is-printing.print-list .trace-diagram { display: none !important; }
+  .trace-card.is-printing.print-list .trace-list { display: block !important; position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+  .trace-card.is-printing.print-diagram .trace-list { display: none !important; }
+  .trace-card.is-printing.print-diagram .trace-diagram { display: block !important; }
+  .trace-card.is-printing .table-wrap { overflow: visible; max-height: none; }
+  .trace-card.is-printing .table { font-size: 9pt; }
+  .trace-card.is-printing .table td { height: auto; padding: 3pt 6pt; }
+  .trace-card.is-printing .tablebox { border-color: #999; }
+  .trace-card.is-printing .trace-node { break-inside: avoid; border-color: #999; }
+  .trace-card.is-printing .trace-node.is-picked { border-color: #000; }
+  .trace-card.is-printing .trace-lines path { stroke: #888; }
+  .trace-card.is-printing a { color: #000; text-decoration: none; }
+}
+.trace-card .empty { padding: var(--s2) 0 0; }
+
+/*
+ * The record pages (batch.html, app 1.39.0, NEXT-UX chunk F). Kept here, with the card they are laid out for, because batch.html is
+ * the only page that loads this file. New classes (named in the build report): main.record (the 1120 px record page), .rec-sub (the
+ * one line under a record's title), .with-mark / .range-mark (a reading and its Low or High badge), .tn-int (a tasting note's
+ * intensities), .key-sw / .sw (a chart legend swatch), path.usual and rect.band.peak (the chart layers).
+ */
+.batch main.page.record { max-width: 1120px; }
+body.shell.batch main.page.record { max-width: calc(1120px + 2 * var(--s8)); }
+.batch .rec-sub { margin: 2px 0 0; color: var(--text-2); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.batch .head .rec-sub:empty { display: none; }
+.batch .with-mark { white-space: nowrap; }
+.batch .range-mark { vertical-align: 1px; }
+.batch .tn-int { margin: 0 0 var(--s2); color: var(--text-2); font-size: var(--fs-sm); }
+.story .tn-int { margin: 2px 0 0; }
+.chart path.usual { fill: var(--surface-3); stroke: none; }
+.chart rect.band.peak { fill: none; stroke: var(--chart-muted); stroke-width: 1.5; stroke-dasharray: 5 4; } /* a range: dashed edges, apart from the shaded usual curve */
+.key-sw { display: inline-flex; align-items: center; gap: var(--s1); margin-left: var(--s2); white-space: nowrap; }
+.key-sw .sw { display: inline-block; width: 12px; height: 8px; border-radius: 2px; }
+.key-sw .sw.usual { background: var(--surface-3); box-shadow: inset 0 0 0 1px var(--border); }
+.key-sw .sw.band { border: 1.5px dashed var(--chart-muted); box-sizing: border-box; }
+.batch .trace-card { margin: 0; }
+@media print {
+  .batch main.page.record, body.shell.batch main.page.record { max-width: none; }
+  /* the whole page printed (the browser's Print, or the batch story's): the Trace card as its recall list, never the diagram */
+  html:not(.trace-printing) .trace-card .trace-diagram, html:not(.trace-printing) .trace-card .trace-rows, html:not(.trace-printing) .trace-card .trace-toggle,
+  html:not(.trace-printing) .trace-card .trace-print, html:not(.trace-printing) .trace-card .trace-foot { display: none !important; }
+  html:not(.trace-printing) .trace-card .trace-list { display: block !important; position: static !important; width: auto !important; height: auto !important; overflow: visible !important; clip: auto !important; clip-path: none !important; white-space: normal !important; margin: 0 !important; }
+  html:not(.trace-printing) .trace-card .trace-footnote { display: block; margin-top: 6pt; font-size: 8pt; color: #4a4a4a; }
+  .key-sw .sw { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/*
+ * App 1.42.0 (TRACE-2). New classes (named in the build report): circle.pt / .is-on (a chart point that takes keyboard focus and
+ * says its reading), .chart-readout (the line under a big chart that says the point hovered or focused), .farm-bar (the farm page's
+ * season picker, left under the title), .card-facts (trace2b: a card's own facts at its top). The ferment page's Print labels sits in
+ * .rec-actions beside the title (admin.css).
+ */
+.batch .chart circle.pt { cursor: default; }
+.batch .chart circle.pt:focus { outline: none; }
+.batch .chart circle.pt:focus-visible, .batch .chart circle.pt.is-on { stroke: var(--focus); stroke-width: 3; paint-order: stroke; }
+.batch .chart-readout { margin: var(--s1) 0 0; min-height: calc(1.5em + 1px); line-height: 1.5; font-size: var(--fs-sm); color: var(--text); font-variant-numeric: tabular-nums; } /* always its height, so the legend never moves */
+@media (max-width: 719px) { .batch .chart-readout { min-height: 3em; } } /* a readout wraps to two lines on a phone: both kept */
+/* trace2b: the facts that belong to a card sit at its top; At a glance in two columns on a phone */
+.batch .card-facts { margin: 0 0 var(--s4); }
+@media (max-width: 719px) { .batch #glance .facts, .batch .card-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .batch .card-facts .wide { grid-column: 1 / -1; } }
+.batch .head .rec-actions { margin-left: auto; }
+.batch .farm-bar { margin: calc(-1 * var(--s2)) 0 0; }
+.batch .farm-bar .filter select { max-width: 10rem; }
+#farm-glance .stat-v { white-space: nowrap; }
+@media print { .batch .chart-readout, .batch .rec-actions { display: none; } }
+/* trace2c: a fact that spans two columns (Additions, Outside dry), so a short line stays on one line; a farm's delivery dates short on a phone */
+.batch .facts .span2 { grid-column: span 2; }
+.batch .d-short { display: none; }
+@media (max-width: 719px) { .batch #deliveries .d-long { display: none; } .batch #deliveries .d-short { display: inline; } .batch #deliveries .table th, .batch #deliveries .table td { padding-left: var(--s1); padding-right: var(--s1); } }
